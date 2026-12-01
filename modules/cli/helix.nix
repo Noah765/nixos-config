@@ -214,7 +214,10 @@
       codebook = {
         command = lib.getExe pkgs.codebook;
         args = ["serve"];
-        config.globalConfigPath = (pkgs.formats.toml {}).generate "codebook.toml" {dictionaries = ["en_us" "en_gb" "de"];};
+        config.globalConfigPath = (pkgs.formats.toml {}).generate "codebook.toml" {
+          dictionaries = ["en_us" "en_gb" "de"];
+          ignore_paths = ["/nix/store/**" "/home/noah/.cargo/**"];
+        };
       };
 
       nixd.config.nixd.options = {
