@@ -14,8 +14,11 @@
       networking.hostName = "laptop";
     };
 
-    cli.claude-code.enable = true;
-    cli.proton-pass-cli.enable = true;
+    cli = {
+      claude-code.enable = true;
+      docker.enable = true;
+      proton-pass-cli.enable = true;
+    };
 
     apps.steam.enable = true;
     apps.signal.enable = true;
