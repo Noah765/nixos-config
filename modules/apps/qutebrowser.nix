@@ -14,16 +14,7 @@
     config = lib.mkIf config.apps.qutebrowser.enable {
       wrappers.qutebrowser.enable = true;
 
-      core.impermanence.hm.directories = [".local/share/qutebrowser/sessions"];
-      core.impermanence.hm.files = [
-        {
-          file = ".local/share/qutebrowser/cmd-history";
-          how = "symlink";
-        }
-        ".local/share/qutebrowser/history.sqlite"
-        ".local/share/qutebrowser/state"
-        ".local/share/qutebrowser/webengine/Cookies"
-      ];
+      core.impermanence.hm.directories = [".local/share/qutebrowser"];
 
       hm.xdg.dataFile = {
         "qutebrowser/adblock-cache.dat".source =
